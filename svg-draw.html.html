@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Freehand Drawing Board</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4f4f4;
+    }
+
+    svg {
+      border: 2px solid black;
+      background: white;
+      margin-top: 15px;
+      cursor: crosshair;
+    }
+
+    button {
+      padding: 8px 15px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Freehand Drawing Board 🎨</h1>
+<p>Click and drag to draw using SVG & JavaScript.</p>
+
+<label>Choose Color:</label>
+<input type="color" id="colorPicker" value="#000000">
+<button onclick="svg.innerHTML = ''">Clear Canvas</button>
+
+<br>
+
+<svg id="canvas" width="700" height="400"></svg>
+
+<p>Built by Arya Jha</p>
+
+<script>
+  const svg = document.getElementById("canvas");
+  const colorPicker = document.getElementById("colorPicker");
+
+  let isDrawing = false;
+  let points = "";
+  let polyline = null;
+
+  svg.addEventListener("mousedown", (e) => {
+    isDrawing = true;
+    points = `${e.offsetX},${e.offsetY}`;
+
+    polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    polyline.setAttribute("points", points);
+    polyline.setAttribute("stroke", colorPicker.value);
+    polyline.setAttribute("stroke-width", "3");
+    polyline.setAttribute("fill", "none");
+
+    svg.appendChild(polyline);
+  });
+
+  svg.addEventListener("mousemove", (e) => {
+    if (!isDrawing) return;
+    points += ` ${e.offsetX},${e.offsetY}`;
+    polyline.setAttribute("points", points);
+  });
+
+  svg.addEventListener("mouseup", () => {
+    isDrawing = false;
+  });
+</script>
+
+</body>
+</html>

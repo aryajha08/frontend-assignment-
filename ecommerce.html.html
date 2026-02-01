@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Cart</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    #productList {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      transition: 0.2s;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Campus Cart 🛒</h1>
+<p style="text-align:center;">Simple product filtering & sorting system</p>
+
+<div class="controls">
+  <div>
+    <label>Category</label><br>
+    <select id="categoryFilter">
+      <option value="all">All</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Books">Books</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Sort By</label><br>
+    <select id="sortOption">
+      <option value="priceAsc">Price: Low to High</option>
+      <option value="priceDesc">Price: High to Low</option>
+      <option value="nameAsc">Name: A-Z</option>
+      <option value="nameDesc">Name: Z-A</option>
+      <option value="ratingAsc">Rating: Low to High</option>
+      <option value="ratingDesc">Rating: High to Low</option>
+    </select>
+  </div>
+</div>
+
+<div id="productList"></div>
+
+<footer>
+  <p>Built by Arya Jha | Frontend Practice</p>
+</footer>
+
+<script>
+  const products = [
+    { name: "iPhone", price: 70000, rating: 4.5, category: "Electronics" },
+    { name: "Laptop", price: 50000, rating: 4.2, category: "Electronics" },
+    { name: "Headphones", price: 3000, rating: 4.0, category: "Electronics" },
+    { name: "Smart Watch", price: 8000, rating: 4.1, category: "Electronics" },
+    { name: "Camera", price: 45000, rating: 4.4, category: "Electronics" },
+
+    { name: "T-Shirt", price: 800, rating: 3.8, category: "Fashion" },
+    { name: "Jeans", price: 1500, rating: 4.1, category: "Fashion" },
+    { name: "Shoes", price: 2500, rating: 4.2, category: "Fashion" },
+    { name: "Jacket", price: 3000, rating: 4.0, category: "Fashion" },
+    { name: "Sunglasses", price: 1200, rating: 4.3, category: "Fashion" },
+
+    { name: "Harry Potter", price: 500, rating: 4.7, category: "Books" },
+    { name: "Atomic Habits", price: 600, rating: 4.8, category: "Books" },
+    { name: "The Alchemist", price: 350, rating: 4.4, category: "Books" },
+    { name: "Ikigai", price: 380, rating: 4.2, category: "Books" },
+    { name: "Rich Dad Poor Dad", price: 450, rating: 4.5, category: "Books" },
+    { name: "Think and Grow Rich", price: 400, rating: 4.3, category: "Books" },
+    { name: "Notebook", price: 100, rating: 4.0, category: "Books" },
+    { name: "Backpack", price: 1800, rating: 4.1, category: "Fashion" },
+    { name: "Tablet", price: 20000, rating: 4.0, category: "Electronics" },
+    { name: "Cap", price: 400, rating: 3.6, category: "Fashion" }
+  ];
+
+  const productList = document.getElementById("productList");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const sortOption = document.getElementById("sortOption");
+
+  function displayProducts(list) {
+    productList.innerHTML = "";
+    list.forEach(p => {
+      productList.innerHTML += `
+        <div class="card">
+          <img src="https://via.placeholder.com/150">
+          <h3>${p.name}</h3>
+          <p>₹${p.price}</p>
+          <p>Rating: ${p.rating}</p>
+          <p>${p.category}</p>
+        </div>
+      `;
+    });
+  }
+
+  function applyFilters() {
+    let filtered = [...products];
+    const cat = categoryFilter.value;
+    const sort = sortOption.value;
+
+    if (cat !== "all") {
+      filtered = filtered.filter(p => p.category === cat);
+    }
+
+    if (sort === "priceAsc") filtered.sort((a,b)=>a.price-b.price);
+    if (sort === "priceDesc") filtered.sort((a,b)=>b.price-a.price);
+    if (sort === "nameAsc") filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    if (sort === "nameDesc") filtered.sort((a,b)=>b.name.localeCompare(a.name));
+    if (sort === "ratingAsc") filtered.sort((a,b)=>a.rating-b.rating);
+    if (sort === "ratingDesc") filtered.sort((a,b)=>b.rating-a.rating);
+
+    displayProducts(filtered);
+  }
+
+  categoryFilter.addEventListener("change", applyFilters);
+  sortOption.addEventListener("change", applyFilters);
+
+  displayProducts(products);
+</script>
+
+</body>
+</html>
